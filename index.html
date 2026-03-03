@@ -14,7 +14,7 @@
 
   <body>
     <div id="wasm-example"></div>
-    <script type="module">
+    <!-- <script type="module">
       import init from "./api/wasm.js";
 
       async function run() { await init("/api/wasm.wasm"); }
@@ -35,6 +35,14 @@
 
       run();
       startReloadInterval();
+    </script> -->
+
+    <script defer type="module">
+      import init from "./pkg/learn_wgpu.js";
+
+      init().then(() => {
+        console.log("WASM Loaded");
+      });
     </script>
 
     <script>
